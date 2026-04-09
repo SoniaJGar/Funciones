@@ -1,0 +1,11 @@
+#Eliminacion de duplicados por una clave
+#Limpieza de datos, merge de fuentes, ETL pipelines.
+def deduplicate(records: list[dict], key: str) -> list[dict]:
+    seen = set()
+    result = []
+    for record in records:
+        key_value = record.get(key)
+        if key_value not in seen:
+            seen.add(key_value)
+            result.append(record)
+    return result
