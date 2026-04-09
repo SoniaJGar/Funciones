@@ -1,0 +1,17 @@
+#Util para importación de datos, migración de sistemas legacy.
+import csv
+from io import StringIO
+
+def csv_to_dicts(csv_text: str) -> list[dict]:
+    """Parse CSV string to list of dicts."""
+    reader = csv.DictReader(StringIO(csv_text))
+    return list(reader)
+
+# Sin librería csv:
+def csv_to_dicts_manual(csv_text: str) -> list[dict]:
+    lines = csv_text.strip().split('\n')
+    headers = lines[0].split(',')
+    return [
+        dict(zip(headers, line.split(',')))
+        for line in lines[1:]
+    ]
