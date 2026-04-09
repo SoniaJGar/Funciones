@@ -1,0 +1,26 @@
+#Fucnion que valida si un diccionario cumple con un esquema preestablecido
+# Util para Validación de API inputs, ETL data quality checks.
+def validate_record(record: dict, schema: dict) -> tuple[bool, list[str]]:
+    """
+    Valida un registro contra un schema.
+    
+    Args:
+        record: Diccionario a validar
+        schema: {"campo": type} ej: {"name": str, "age": int}
+        
+    Returns:
+        (is_valid, list_of_errors)
+    """
+    errors = []
+    
+    # Verificar campos requeridos
+    for field, expected_type in schema.items():
+        if field not in record:
+            errors.append(f"Missing field: {field}")
+        elif not isinstance(record[field], expected_type):
+            errors.append(
+                f"Invalid type for {field}: expected {expected_type.__name__}, "
+                f"got {type(record[field]).__name__}"
+            )
+    
+    return len(errors) == 0, errors
